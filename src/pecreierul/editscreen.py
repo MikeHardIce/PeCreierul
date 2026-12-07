@@ -11,7 +11,6 @@ from kivy.uix.screenmanager import Screen
 from kivy.uix.spinner import Spinner
 from kivy.uix.popup import Popup
 from kivy.properties import ObjectProperty
-from kivy.app import App
 from kivy.lang import Builder
 from kivy.uix.filechooser import FileChooserListView
 

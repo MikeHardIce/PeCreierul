@@ -94,6 +94,9 @@ class TextAnswerBox(BoxLayout):
 class MultipleChoiceAnswerBox(BoxLayout):
     lesson_screen: TrainLessonScreen
 
+    def focus(self, dt = 0):
+        pass
+
     def display(self, unit: TrainingUnit):
         self.clear_widgets()
         answers_toggles: List[ToggleButton] = []
@@ -125,7 +128,7 @@ class TrainLessonScreen(Screen):
     lesson_name: Label = ObjectProperty(None)
     answer_type_toggle: Switch = ObjectProperty(None)
     question_box: QuestionBox = ObjectProperty(None)
-    text_answer_box: TextAnswerBox = ObjectProperty(None)
+    
     correct_answer: Label = ObjectProperty(None)
     progress_stack: ProgressStacks = ObjectProperty(None)
     answer_container: BoxLayout = ObjectProperty(None)
@@ -144,6 +147,8 @@ class TrainLessonScreen(Screen):
         box.lesson_screen = self
 
         self.answer_container.add_widget(box)
+
+        Clock.schedule_once(box.focus, 0)
 
     def back(self):
         PeCreierulBaseApp.get_running_app().manager.current = "main_menu"
@@ -170,9 +175,7 @@ class TrainLessonScreen(Screen):
         
         self.question_box.display_question(unit)
 
-        self.display_answer_container(unit)
-
-        Clock.schedule_once(self.text_answer_box.focus, 0)
+        self.display_answer_container(unit)    
 
     def on_answer_submitted(self, answer: str):
         unit: TrainingUnit | None = self.training_session.current_unit
@@ -190,7 +193,6 @@ class TrainLessonScreen(Screen):
         if unit is not None:
             self.question_box.display_question(unit)
             self.display_answer_container(unit, self.answer_type_toggle.active)
-            Clock.schedule_once(self.text_answer_box.focus, .5)
         else:
             self.answer_container.clear_widgets()
 

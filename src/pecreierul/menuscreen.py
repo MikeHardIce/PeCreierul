@@ -2,8 +2,6 @@
 from __future__ import annotations
 
 import os
-from typing import cast
-from kivy.app import App 
 from kivy.lang import Builder
 from kivy.uix.gridlayout import GridLayout
 from kivy.uix.anchorlayout import AnchorLayout

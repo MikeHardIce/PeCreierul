@@ -5,10 +5,8 @@ import requests
 import urllib.parse
 import re
 from typing import Dict, List, Tuple, cast
-from sqlalchemy.orm import Session
 
 from pecreierul.database import Lesson, LessonTerm, Tag, Term
-from pecreierul.lesson_repository import LessonRepository
 
 
 class ImporterExporter:

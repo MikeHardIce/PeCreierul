@@ -1,8 +1,6 @@
-from collections import deque
-import random
-from typing import Dict, List, Tuple
+from typing import List
 from dataclasses import dataclass
-from sqlalchemy import Engine, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from pecreierul.database import Lesson, LessonTerm, Tag, Term
